@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع شجرة العائلة</title>
+    <style>
+        /* خلفية متدرجة أنيقة لمشروع شجرة العائلة */
+        body {
+            font-family: 'Cairo', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+            text-align: right;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* تصميم البطاقة (الشاشة) */
+        .card {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 420px;
+            width: 100%;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* تنسيق الصورة */
+        .card-img-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #6c5ce7;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+            background-color: #f1f2f6;
+        }
+
+        /* العناوين */
+        h2 {
+            color: #2d3436;
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: #6c5ce7;
+            border-radius: 2px;
+        }
+
+        /* صندوق المعلومات */
+        .info-box {
+            background: #f8f9fa;
+            border-right: 4px solid #6c5ce7;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: #4b6584;
+        }
+
+        .info-box strong {
+            color: #2d3436;
+        }
+
+        /* أزرار التنقل */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            background-color: #6c5ce7;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #5b4bc4;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background-color: #dfe6e9;
+            color: #b2bec3;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة الأولى: أنا -->
+    <div id="screen1" class="card active">
+        <div class="card-img-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/4140/4140047.png" alt="أنا" class="card-img">
+        </div>
+        <h2>الشاشة الأولى: أنا</h2>
+        <div class="info-box"><strong>الاسم:</strong> أميمة</div>
+        <div class="info-box"><strong>نبذة:</strong> طالبة متميزة تعمل على مشروع شجرة العائلة باحترافية.</div>
+        <div class="nav-buttons">
+            <button class="btn" disabled>السابق</button>
+            <button class="btn" onclick="showScreen(2)">التالي</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الثانية: الأب -->
+    <div id="screen2" class="card">
+        <div class="card-img-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="الأب" class="card-img">
+        </div>
+        <h2>الشاشة الثانية: الأب</h2>
+        <div class="info-box"><strong>اسم الأب:</strong> منصور</div>
+        <div class="info-box"><strong>التفاصيل:</strong> الأب هو السند، وله دور كبير وعظيم في تربية ورعاية الأبناء.</div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="showScreen(1)">السابق</button>
+            <button class="btn" onclick="showScreen(3)">التالي</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الثالثة: الجد -->
+    <div id="screen3" class="card">
+        <div class="card-img-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png" alt="الجد" class="card-img">
+        </div>
+        <h2>الشاشة الثالثة: الجد</h2>
+        <div class="info-box"><strong>اسم الجد:</strong> عبد المؤمن</div>
+        <div class="info-box"><strong>التفاصيل:</strong> الجد هو أصل العائلة، ومنه تبدأ جذور شجرة الأسرة وتاريخها.</div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="showScreen(2)">السابق</button>
+            <button class="btn" onclick="showScreen(4)">التالي</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الرابعة: الأجداد -->
+    <div id="screen4" class="card">
+        <div class="card-img-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="الأجداد" class="card-img">
+        </div>
+        <h2>الشاشة الرابعة: الأجداد</h2>
+        <div class="info-box"><strong>اسم جَد الجد:</strong> محمد</div>
+        <div class="info-box"><strong>التفاصيل:</strong> يمثل الجذر القديم والأساس الذي تتفرع منه أجيال الأسرة.</div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="showScreen(3)">السابق</button>
+            <button class="btn" onclick="showScreen(5)">التالي</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الخامسة: أفراد العائلة -->
+    <div id="screen5" class="card">
+        <div class="card-img-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/1533/1533913.png" alt="العائلة" class="card-img">
+        </div>
+        <h2>الشاشة الخامسة: أفراد العائلة</h2>
+        <div class="info-box"><strong>ملخص الشجرة:</strong> الأب | الجد | جَد الجد.</div>
+        <div class="info-box"><strong>الحالة:</strong> تم استعراض شجرة العائلة بنجاح تام.</div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="showScreen(4)">السابق</button>
+            <button class="btn" disabled>التالي</button>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenNumber) {
+            const screens = document.querySelectorAll('.card');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById('screen' + screenNumber).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>

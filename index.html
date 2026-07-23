@@ -2,30 +2,348 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>تسجيل الحضور</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة تسجيل الحضور</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #ec4899;
+            --bg-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: var(--primary-dark);
+            text-align: center;
+            font-size: 26px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        button {
+            background: var(--bg-gradient);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: opacity 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+        }
+
+        .nav-links {
+            margin-top: 30px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .nav-links span {
+            color: var(--text-light);
+            font-size: 14px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 8px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: var(--primary-dark);
+            color: white;
+            font-size: 14px;
+        }
+
+        td {
+            border-bottom: 1px solid var(--border);
+            background: #fafafa;
+            font-size: 14px;
+        }
+
+        .badge-present {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .stats-card {
+            background: #f8fafc;
+            border: 2px dashed var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .stats-card h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+    </style>
 </head>
-<body style="background-color: #f3e5f5; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0;">
+<body>
 
-    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 90%; max-width: 350px; text-align: center; border-top: 6px solid #6a1b9a;">
+    <div class="container">
         
-        <h2 style="color: #4a148c; margin-bottom: 20px;">تسجيل الحضور</h2>
+        <!-- الشاشة الأولى: تسجيل الحضور -->
+        <section id="screen-attendance" class="screen active">
+            <h2>تسجيل الحضور اليومي</h2>
+            <p class="subtitle">قم بإدخال بياناتك لتسجيل حضورك في المحاضرة</p>
+            <form id="attendance-form">
+                <div class="form-group">
+                    <label for="student-name">اسم الطالب:</label>
+                    <input type="text" id="student-name" placeholder="أدخل اسمك الثلاثي" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-id">الرقم الجامعي:</label>
+                    <input type="text" id="student-id" placeholder="أدخل الرقم التعريفي" required>
+                </div>
+                <div class="form-group">
+                    <label for="batch">الدفعة:</label>
+                    <select id="batch">
+                        <option value="الدفعة الأولى">الدفعة الأولى</option>
+                        <option value="الدفعة الثانية">الدفعة الثانية</option>
+                    </select>
+                </div>
+                <button type="submit">تأكيد وتسجيل الحضور</button>
+            </form>
+            
+            <div class="nav-links">
+                <span>التنقل بين الشاشات:</span>
+                <a href="#" onclick="switchScreen('screen-admin')">لوحة مدير النظام</a> | 
+                <a href="#" onclick="switchScreen('screen-leader')">لوحة ليدر الدفعة</a>
+            </div>
+        </section>
 
-        <div style="text-align: right; margin-bottom: 15px;">
-            <label style="color: #6a1b9a; font-weight: bold; display: block; margin-bottom: 5px;">الرقم التعريفي</label>
-            <input type="text" placeholder="أدخل الرقم الجامعي" style="width: 100%; padding: 10px; border: 2px solid #e1bee7; border-radius: 8px; box-sizing: border-box;">
-        </div>
+        <!-- الشاشة الثانية: مدير النظام -->
+        <section id="screen-admin" class="screen">
+            <h2>لوحة تحكم مدير النظام</h2>
+            <p class="subtitle">إدارة النظام ومتابعة الإحصائيات العامة</p>
+            
+            <div class="stats-card">
+                <h3>إجمالي الحضور المسجل</h3>
+                <p id="total-count" style="font-size: 24px; font-weight: bold; color: var(--text-main);">0 طالب</p>
+            </div>
 
-        <div style="text-align: right; margin-bottom: 20px;">
-            <label style="color: #6a1b9a; font-weight: bold; display: block; margin-bottom: 5px;">الدفعة</label>
-            <select style="width: 100%; padding: 10px; border: 2px solid #e1bee7; border-radius: 8px; box-sizing: border-box;">
-                <option>دفعة الحوسبة التطبيقية</option>
-                <option>دفعة التصميم الرقمي</option>
-            </select>
-        </div>
+            <div class="nav-links">
+                <span>التنقل بين الشاشات:</span>
+                <a href="#" onclick="switchScreen('screen-attendance')">شاشة الحضور</a> | 
+                <a href="#" onclick="switchScreen('screen-leader')">لوحة ليدر الدفعة</a>
+            </div>
+        </section>
 
-        <button style="width: 100%; padding: 12px; background-color: #7b1fa2; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer;">تأكيد الحضور</button>
+        <!-- الشاشة الثالثة: ليدر الدفعة -->
+        <section id="screen-leader" class="screen">
+            <h2>لوحة تحكم ليدر الدفعة</h2>
+            <p class="subtitle">قائمة الطلاب الحاضرين والمقيدين في الدفعة</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>اسم الطالب</th>
+                        <th>الرقم الجامعي</th>
+                        <th>الدفعة</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="leader-table-body">
+                    <!-- سيتم تعبئة البيانات هنا تلقائياً -->
+                </tbody>
+            </table>
+
+            <div class="nav-links">
+                <span>التنقل بين الشاشات:</span>
+                <a href="#" onclick="switchScreen('screen-attendance')">شاشة الحضور</a> | 
+                <a href="#" onclick="switchScreen('screen-admin')">لوحة مدير النظام</a>
+            </div>
+        </section>
 
     </div>
+
+    <script>
+        // دالة التنقل بين الشاشات
+        function switchScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            if(screenId === 'screen-leader' || screenId === 'screen-admin') {
+                loadAttendanceData();
+            }
+        }
+
+        // حفظ وحفظ بيانات الحضور
+        document.getElementById('attendance-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('student-name').value;
+            const studentId = document.getElementById('student-id').value;
+            const batch = document.getElementById('batch').value;
+
+            let attendanceList = JSON.parse(localStorage.getItem('attendanceData')) || [];
+            
+            // إضافة الطالب الجديد
+            attendanceList.push({ name, studentId, batch, status: 'حاضر' });
+            
+            localStorage.setItem('attendanceData', JSON.stringify(attendanceList));
+            
+            alert('✨ تم تسجيل حضورك بنجاح!');
+            this.reset();
+            loadAttendanceData();
+        });
+
+        // دالة عرض البيانات وتحديث الجدول والإحصائيات
+        function loadAttendanceData() {
+            const tableBody = document.getElementById('leader-table-body');
+            const totalCount = document.getElementById('total-count');
+            let attendanceList = JSON.parse(localStorage.getItem('attendanceData')) || [];
+            
+            tableBody.innerHTML = '';
+            totalCount.innerText = attendanceList.length + ' طالب';
+            
+            if(attendanceList.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" style="color: var(--text-light);">لا توجد تسجيلاً حتى الآن</td></tr>';
+                return;
+            }
+
+            attendanceList.forEach(item => {
+                const row = `<tr>
+                    <td>${item.name}</td>
+                    <td>${item.studentId}</td>
+                    <td>${item.batch}</td>
+                    <td><span class="badge-present">${item.status}</span></td>
+                </tr>`;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        // تحميل البيانات عند فتح الصفحة
+        window.onload = loadAttendanceData;
+    </script>
 
 </body>
 </html>
